@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>ElectroMax - Prototipo de Tienda</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f4f4;
+        }
+
+        header {
+            background: #002b5c;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        header p {
+            margin: 3px 0 0;
+            font-size: 0.9em;
+        }
+
+        main {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        .panel {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            flex: 1 1 280px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #002b5c;
+        }
+
+        .producto {
+            border-bottom: 1px solid #ddd;
+            padding: 10px 0;
+        }
+
+        .producto:last-child {
+            border-bottom: none;
+        }
+
+        .producto-titulo {
+            font-weight: bold;
+        }
+
+        .producto-categoria {
+            font-size: 0.9em;
+            color: #555;
+        }
+
+        .producto-precio {
+            margin-top: 5px;
+        }
+
+        button {
+            margin-top: 8px;
+            padding: 6px 10px;
+            border: none;
+            border-radius: 4px;
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .item-carrito {
+            border-bottom: 1px solid #ddd;
+            padding: 8px 0;
+            font-size: 0.95em;
+        }
+
+        .item-carrito:last-child {
+            border-bottom: none;
+        }
+
+        .total {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .resumen {
+            font-size: 0.9em;
+            color: #333;
+            margin-top: 5px;
+        }
+
+        .nota-prototipo {
+            font-size: 0.8em;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            font-size: 0.8em;
+            color: #555;
+        }
+
+        .campo-login {
+            margin-bottom: 10px;
+        }
+
+        .campo-login label {
+            display: block;
+            font-size: 0.85em;
+            margin-bottom: 3px;
+        }
+
+        .campo-login input {
+            width: 100%;
+            padding: 6px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>ElectroMax</h1>
+    <p>Prototipo de tienda online de tecnología y electrodomésticos</p>
+</header>
+
+<main>
+    <!-- Panel de login (simulado, solo prototipo visual) -->
+    <section class="panel">
+        <h2>Ingreso cliente (prototipo)</h2>
+        <div class="campo-login">
+            <label>Correo electrónico</label>
+            <input type="text" placeholder="cliente@electromax.cl">
+        </div>
+        <div class="campo-login">
+            <label>Contraseña</label>
+            <input type="password" placeholder="********">
+        </div>
+        <button type="button" onclick="alert('Este es un prototipo: el ingreso es solo visual.')">
+            Ingresar
+        </button>
+        <p class="nota-prototipo">
+            Nota: Esta pantalla es solo una maqueta funcional para mostrar el flujo del usuario.
+        </p>
+    </section>
+
+    <!-- Catálogo -->
+    <section class="panel">
+        <h2>Catálogo de productos</h2>
+        <div id="lista-productos">
+            <!-- Aquí se cargan los productos con JavaScript -->
+        </div>
+    </section>
+
+    <!-- Carrito -->
+    <section class="panel">
+        <h2>Carrito de compras</h2>
+        <div id="lista-carrito">
+            <p>Tu carrito está vacío.</p>
+        </div>
+        <p class="total" id="total-pagar">Total: $0</p>
+        <p class="resumen" id="resumen-items"></p>
+        <button type="button" onclick="alert('Prototipo: aquí iría el flujo de pago.')">
+            Simular pago
+        </button>
+        <p class="nota-prototipo">
+            Este carrito corresponde al incremento del primer sprint:
+            selección de productos y cálculo de total.
+        </p>
+    </section>
+</main>
+
+<footer>
+    Proyecto ElectroMax - Prototipo de software (Scrum / Ingeniería de Requisitos)
+</footer>
+
+<script>
+    // --- Datos de ejemplo del catálogo ElectroMax ---
+    const productos = [
+        { id: 1, nombre: 'Televisor 55" 4K', precio: 399990, categoria: 'Televisores' },
+        { id: 2, nombre: 'Notebook Gamer', precio: 699990, categoria: 'Computadores' },
+        { id: 3, nombre: 'Smartphone 5G', precio: 299990, categoria: 'Celulares' },
+        { id: 4, nombre: 'Audífonos Bluetooth', precio: 39990, categoria: 'Audio' },
+        { id: 5, nombre: 'Lavadora 9Kg', precio: 259990, categoria: 'Línea Blanca' }
+    ];
+
+    const carrito = [];
+
+    const listaProductos = document.getElementById('lista-productos');
+    const listaCarrito = document.getElementById('lista-carrito');
+    const totalPagar = document.getElementById('total-pagar');
+    const resumenItems = document.getElementById('resumen-items');
+
+    // Cargar productos del catálogo en la pantalla
+    function mostrarCatalogo() {
+        listaProductos.innerHTML = '';
+
+        productos.forEach(prod => {
+            const div = document.createElement('div');
+            div.className = 'producto';
+
+            div.innerHTML = `
+                <div class="producto-titulo">${prod.nombre}</div>
+                <div class="producto-categoria">${prod.categoria}</div>
+                <div class="producto-precio">Precio: $${prod.precio.toLocaleString('es-CL')}</div>
+                <button onclick="agregarAlCarrito(${prod.id})">Agregar al carrito</button>
+            `;
+            listaProductos.appendChild(div);
+        });
+    }
+
+    // Agregar un producto al carrito por ID
+    function agregarAlCarrito(idProducto) {
+        const producto = productos.find(p => p.id === idProducto);
+        if (producto) {
+            carrito.push(producto);
+            actualizarCarrito();
+        }
+    }
+
+    // Mostrar contenido del carrito y calcular total
+    function actualizarCarrito() {
+        listaCarrito.innerHTML = '';
+
+        if (carrito.length === 0) {
+            listaCarrito.innerHTML = '<p>Tu carrito está vacío.</p>';
+            totalPagar.textContent = 'Total: $0';
+            resumenItems.textContent = '';
+            return;
+        }
+
+        let total = 0;
+
+        carrito.forEach((item, index) => {
+            total += item.precio;
+
+            const div = document.createElement('div');
+            div.className = 'item-carrito';
+            div.innerHTML = `
+                ${index + 1}. ${item.nombre} - $${item.precio.toLocaleString('es-CL')}
+            `;
+            listaCarrito.appendChild(div);
+        });
+
+        totalPagar.textContent = 'Total: $' + total.toLocaleString('es-CL');
+        resumenItems.textContent = `Productos en el carrito: ${carrito.length}`;
+    }
+
+    // Inicializar
+    mostrarCatalogo();
+    actualizarCarrito();
+</script>
+
+</body>
+</html>
